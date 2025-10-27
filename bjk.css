@@ -1,0 +1,762 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Beşiktaş Arkaplan Efekti */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.9) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            z-index: -2;
+        }
+
+        /* Kartal Silueti Arkaplan */
+        body::after {
+            content: '🦅';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60vw;
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header - Beşiktaş Stili */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 3px solid #ffffff;
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.3),
+                inset 0 0 50px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            animation: stripeMove 20s linear infinite;
+        }
+
+        @keyframes stripeMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(16px, 4vw, 28px);
+            background: linear-gradient(45deg, #ffffff, #cccccc, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: clamp(14px, 2.5vw, 16px);
+            color: #cccccc;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle::before {
+            content: '⚫';
+            margin-right: 8px;
+        }
+
+        .header .subtitle::after {
+            content: '⚪';
+            margin-left: 8px;
+        }
+
+        /* Bahis Paneli - Beşiktaş Renkleri */
+        .betting-panel {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 10px 40px rgba(255, 255, 255, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .betting-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .betting-header {
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .betting-header:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .betting-header h2 {
+            font-size: clamp(18px, 3vw, 22px);
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .betting-header p {
+            color: #cccccc;
+            font-size: clamp(12px, 2vw, 14px);
+        }
+
+        .betting-form {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .betting-form.active {
+            display: grid;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: clamp(12px, 2vw, 14px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            font-size: clamp(14px, 2.5vw, 16px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Select2 Beşiktaş Teması */
+        .select2-container--default .select2-selection--single {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            height: 46px;
+        }
+
+        .select2-container--default .select2-selection--single:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .select2-dropdown {
+            background: rgba(0, 0, 0, 0.98);
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+        }
+
+        .select2-results__option--highlighted {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff;
+        }
+
+        .user-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-label {
+            font-size: clamp(10px, 1.5vw, 12px);
+            color: #cccccc;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: clamp(14px, 2vw, 16px);
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            color: #000000;
+            border: none;
+            padding: 15px 30px;
+            font-size: clamp(14px, 2.5vw, 16px);
+            font-weight: 900;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+        }
+
+        .warning-text {
+            text-align: center;
+            color: #ffffff;
+            font-size: clamp(12px, 2vw, 14px);
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Liderlik Tablosu */
+        .leaderboard {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .leaderboard-header {
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-header:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-header h2 {
+            font-size: clamp(18px, 3vw, 22px);
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .leaderboard-content {
+            display: none;
+        }
+
+        .leaderboard-content.active {
+            display: block;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #000000;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #ffffff;
+        }
+
+        .leaderboard-table th {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 10px 8px;
+            font-weight: 700;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .leaderboard-table td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            background: #0a0a0a;
+        }
+
+        .leaderboard-table tr:nth-child(even) td {
+            background: #141414;
+        }
+
+        .leaderboard-table .highlighted-team {
+            background: rgba(255, 255, 255, 0.2) !important;
+            border-left: 4px solid #ffffff;
+        }
+
+        /* Result Blocks */
+        .results-container {
+            margin-top: 30px;
+        }
+
+        .result-block {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .block-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .block-title {
+            font-size: clamp(18px, 3vw, 20px);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .group-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #000000;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ffffff;
+        }
+
+        .group-table th {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 10px 8px;
+            font-weight: 700;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .group-table td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .group-table .highlighted-team {
+            background: rgba(255, 255, 255, 0.2) !important;
+            border-left: 4px solid #ffffff;
+        }
+
+        .team-logo, .match-team-logo {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Match Results */
+        .matches-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .match-result {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffffff;
+            font-size: clamp(14px, 2.5vw, 16px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .match-result:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .match-result.win {
+            background: rgba(255, 255, 255, 0.15);
+            border-left-color: #00ff00;
+        }
+
+        .match-result.lose {
+            background: rgba(255, 0, 0, 0.15);
+            border-left-color: #ff0000;
+        }
+
+        /* Final Results */
+        .final-results {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border: 3px solid #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+        }
+
+        .champion-announcement {
+            font-size: clamp(20px, 3.5vw, 24px);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Navigation Buttons */
+        .quick-nav-toggle, .team-power-toggle {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            border: 2px solid #000000;
+            border-radius: 50%;
+            color: #000000;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .quick-nav-toggle {
+            top: 20px;
+            right: 20px;
+        }
+
+        .team-power-toggle {
+            top: 80px;
+            right: 20px;
+        }
+
+        .quick-nav-toggle:hover, .team-power-toggle:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.6);
+        }
+
+        .quick-nav-menu, .team-power-menu {
+            position: fixed;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.3);
+            z-index: 9998;
+            display: none;
+            min-width: 200px;
+        }
+
+        .quick-nav-menu {
+            top: 80px;
+        }
+
+        .team-power-menu {
+            top: 140px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .quick-nav-menu.active, .team-power-menu.active {
+            display: block;
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        .quick-nav-button {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-nav-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            border: 2px solid #000000;
+            border-radius: 50%;
+            color: #000000;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .click-prompt {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(10px, 1.5vw, 12px);
+            color: #ffffff;
+            text-transform: uppercase;
+            pointer-events: none;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+
+        /* Match Notification - Beşiktaş Style */
+        .match-start-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border-radius: 20px;
+            padding: 40px 60px;
+            text-align: center;
+            border: 4px solid #ffffff;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            animation: matchStartReveal 2s ease-in-out forwards;
+        }
+
+        @keyframes matchStartReveal {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+
+        .match-start-text {
+            font-size: clamp(30px, 6vw, 50px);
+            font-weight: 900;
+            font-family: 'Press Start 2P', cursive;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            letter-spacing: 4px;
+        }
+
+        /* Team Power Styles */
+        .team-power-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-power-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .team-power-name {
+            flex: 1;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .team-power-rating {
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .header { padding: 20px 15px; }
+            .betting-panel { padding: 15px; }
+        }
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        /* Butonun temel stili */
+        #toggleButton {
+            padding: 10px 25px;
+            font-size: 18px;
+            background-color: #222;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            /* Sayfada görünür bir yere koymak için ek stil (isteğe bağlı) */
+            margin: 20px; 
+        }
+
+        /* Fare üzerine gelince (hover) efekti */
+        #toggleButton:hover {
+            background-color: #444;
+        }
+
+        /* Dokunmatik ekranlar için buton boyutunu ayarlama */
+        @media (hover: none) and (pointer: coarse) {
+            #toggleButton {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+        }

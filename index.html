@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEŞİKTAŞ LEAGUE SIMULATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="image/bjk2.-removebg-preview.png" type="image/png">
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="bjk.css" />
+</head>
+
+<body>
+    <audio id="audioPlayer" src="image/Gücüne Güç Katmaya Geldik Beşiktaş Official Video.m4a"></audio>
+
+    <button id="toggleButton">▶️ Başlat</button>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video class="background-video" autoplay muted loop>
+            <source src="image/bjkvidson ‐ Clipchamp ile yapıldı.mp4" type="video/mp4">
+            <source src="image/aa.mp4" type="video/mp4">
+        </video>
+    </div>
+    <button class="quick-nav-toggle" id="quickNavToggle">☰</button>
+    <div class="quick-nav-menu" id="quickNavMenu">
+        <button class="quick-nav-button" data-target="user-group">⚫ 1. Gruplar</button>
+        <button class="quick-nav-button" data-target="stage-son16">⚪ 2. Son 16</button>
+        <button class="quick-nav-button" data-target="stage-ceyrek">⚫ 3. Çeyrek Final</button>
+        <button class="quick-nav-button" data-target="stage-yari">⚪ 4. Yarı Final</button>
+        <button class="quick-nav-button" data-target="stage-final">⚫ 5. Final</button>
+        <button class="quick-nav-button" data-target="finalResults">⚪ 6. Sonuçlar</button>
+        <button class="quick-nav-button" data-target="leaderboardSection">⚫ 7. Liderlik</button>
+    </div>
+
+    <button class="team-power-toggle" id="teamPowerToggle">🦅</button>
+    <div class="team-power-menu" id="teamPowerMenu">
+        <div
+            style="color: #ffffff; text-align: center; padding: 10px; border-bottom: 2px solid rgba(255, 255, 255, 0.2); font-weight: 900; margin-bottom: 10px;">
+            🏆 TAKIM GÜÇ SEVİYELERİ 🏆
+        </div>
+        <div class="team-power-list" id="teamPowerList"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🦅 BEŞİKTAŞ CHAMPIONS LEAGUE 🏆</h1>
+            <p class="subtitle">Kartal'ın gücüyle şampiyonluğa uçun!</p>
+        </div>
+
+        <div class="betting-panel">
+            <div class="betting-header" onclick="toggleBettingForm()">
+                <h2>⚫⚪ KARAKARTALlar İÇİN ÖZEL MOD! ⚪⚫</h2>
+                <p>Beşiktaş en güçlü takım! Bahisini yap ve şampiyonluğu kazan!</p>
+                <span class="click-prompt">TIKLA</span>
+            </div>
+            <div class="betting-form" id="bettingForm">
+                <div class="form-group">
+                    <label for="username-input">👤 Kullanıcı Adı</label>
+                    <input type="text" id="username-input" placeholder="Kullanıcı adınızı girin...">
+                </div>
+                <div class="form-group">
+                    <label for="takimSecimi">🦅 Takım Seçimi</label>
+                    <select id="takimSecimi" style="width: 100%;">
+                        <option value="">-- Takımınızı Seçin --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bet-amount">💰 Bahis Miktarı (₺)</label>
+                    <input type="number" id="bet-amount" placeholder="Min: 10₺" min="10" max="1000">
+                </div>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Kullanıcı</div>
+                        <div class="stat-value" id="username-display">Misafir</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Bakiye</div>
+                        <div class="stat-value" id="money-display">1000 ₺</div>
+                    </div>
+                </div>
+                <button class="start-button" onclick="baslatTurnuva()">
+                    🦅 TURNUVAYI BAŞLAT
+                </button>
+            </div>
+            <div class="warning-text">
+                ⚫⚪ DİKKAT! Bu bir eğlence oyunudur, tüm paralar sanal ve sadece görsel amaçlıdır. ⚪⚫
+            </div>
+        </div>
+
+        <div class="leaderboard" id="leaderboardSection">
+            <div class="leaderboard-header" onclick="toggleLeaderboard()">
+                <h2>🏆 LİDERLİK TABLOSU</h2>
+                <p>En başarılı Kartal taraftarları burada!</p>
+                <span class="click-prompt">TIKLA</span>
+            </div>
+            <div class="leaderboard-content" id="leaderboardContent">
+                <table class="leaderboard-table" id="leaderboardTable">
+                    <thead>
+                        <tr>
+                            <th>Sıra</th>
+                            <th>Kullanıcı</th>
+                            <th>Bakiye (₺)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="results-container" id="sonuclar"></div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="bjk.js"></script>
+</body>
+
+</html>
